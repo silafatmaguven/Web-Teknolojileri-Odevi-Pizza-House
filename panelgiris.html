@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Giriş - Pizza House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="login-box">
+        <h2>Panel Giriş</h2>
+        <p class="login-error" id="login-error">Kullanıcı adı veya şifre hatalı!</p>
+
+        <form id="login-form">
+            <div class="input-container">
+                <i class="fa fa-user icon"></i>
+                <input class="input-field" type="text" id="usrnm" placeholder="Kullanıcı Adı" required>
+            </div>
+            <div class="input-container">
+                <i class="fa fa-key icon"></i>
+                <input class="input-field" type="password" id="psw" placeholder="Şifre" required>
+            </div>
+            <button type="submit" class="login-btn">Giriş Yap</button>
+        </form>
+    </div>
+
+    <script>
+        const DOGRU_KULLANICI = "admin";
+        const DOGRU_SIFRE = "1234";
+
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const user = document.getElementById("usrnm").value.trim();
+            const pass = document.getElementById("psw").value;
+            const errEl = document.getElementById("login-error");
+
+            if (user === DOGRU_KULLANICI && pass === DOGRU_SIFRE) {
+                localStorage.setItem("panelYetkili", "evet");
+                window.location.href = "panel.html";
+            } else {
+                errEl.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

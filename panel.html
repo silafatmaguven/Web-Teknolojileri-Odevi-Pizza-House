@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetim Paneli - Pizza House</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script>
+        if (localStorage.getItem("panelYetkili") !== "evet") {
+            window.location.replace("panelgiris.html");
+        }
+    </script>
+</head>
+<body>
+    <section class="panel-box" id="panel-content" style="display: none;">
+        <div class="panel-header">
+            <h2>Yönetim Paneli</h2>
+            <div>
+                <a href="index.html" class="cart-back-btn">Siteye Dön</a>
+                <button type="button" class="remove-btn" id="logout-btn">Çıkış Yap</button>
+            </div>
+        </div>
+
+        <h3 class="panel-section-title">Gelen Siparişler</h3>
+        <div id="panel-orders"></div>
+
+        <h3 class="panel-section-title">Öneri ve Şikayetler</h3>
+        <div id="panel-messages"></div>
+    </section>
+
+    <script>
+        if (localStorage.getItem("panelYetkili") === "evet") {
+            document.getElementById("panel-content").style.display = "block";
+
+            let siparisler = JSON.parse(localStorage.getItem("pizzaSiparisler")) || [];
+            let mesajlar = JSON.parse(localStorage.getItem("pizzaMesajlar")) || [];
+
+            const ordersEl = document.getElementById("panel-orders");
+            const messagesEl = document.getElementById("panel-messages");
+
+            function renderOrders() {
+                ordersEl.innerHTML = "";
+                if (siparisler.length === 0) {
+                    ordersEl.innerHTML = '<p class="panel-empty">Henüz gelen bir sipariş yok.</p>';
+                    return;
+                }
+                siparisler.forEach((s, index) => {
+                    const urunYazisi = s.urunler.map(u => `${u.name} (${u.qty} adet)`).join(", ");
+                    ordersEl.innerHTML += `
+                        <div class="msg-card">
+                            <div class="msg-info">
+                                <h4>Masa ${s.masaNo} — ${s.toplam}</h4>
+                                <p>${urunYazisi}</p>
+                                <div class="msg-meta">${s.tarih}</div>
+                            </div>
+                            <button type="button" class="remove-btn" onclick="deleteOrder(${index})">Tamamlandı</button>
+                        </div>
+                    `;
+                });
+            }
+
+            function renderMessages() {
+                messagesEl.innerHTML = "";
+                if (mesajlar.length === 0) {
+                    messagesEl.innerHTML = '<p class="panel-empty">Henüz gelen bir öneri veya şikayet yok.</p>';
+                    return;
+                }
+                mesajlar.forEach((m, index) => {
+                    messagesEl.innerHTML += `
+                        <div class="msg-card">
+                            <div class="msg-info">
+                                <h4>${m.ad} (${m.telefon})</h4>
+                                <p>${m.mesaj}</p>
+                                <div class="msg-meta">${m.tarih}</div>
+                            </div>
+                            <button type="button" class="remove-btn" onclick="deleteMsg(${index})">Sil</button>
+                        </div>
+                    `;
+                });
+            }
+
+            window.deleteOrder = function (index) {
+                siparisler.splice(index, 1);
+                localStorage.setItem("pizzaSiparisler", JSON.stringify(siparisler));
+                renderOrders();
+            };
+
+            window.deleteMsg = function (index) {
+                mesajlar.splice(index, 1);
+                localStorage.setItem("pizzaMesajlar", JSON.stringify(mesajlar));
+                renderMessages();
+            };
+
+            document.getElementById("logout-btn").addEventListener("click", function () {
+                localStorage.removeItem("panelYetkili");
+                window.location.href = "panelgiris.html";
+            });
+
+            renderOrders();
+            renderMessages();
+        }
+    </script>
+</body>
+</html>

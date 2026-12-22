@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - Pizza House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="logo">
+        </a>
+        <nav class="navbar">
+            <a href="index.html#home">Anasayfa</a>
+            <a href="index.html#about">Hakkımızda</a>
+            <a href="menu.html">Menü</a>
+            <a href="index.html#portfolio">Şubelerimiz</a>
+            <a href="index.html#contact">İletişim</a>
+        </nav>
+    </header>
+
+    <section class="cart-page">
+        <div class="cart-box">
+            <div class="cart-header">
+                <h2>Sepetim (<span id="cart-count">0</span> Ürün)</h2>
+            </div>
+
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span>Toplam Tutar:</span>
+                    <span class="cart-total-price" id="cart-total-price">₺0</span>
+                </div>
+
+                <form class="order-form" id="order-form">
+                    <input type="number" id="masa-no" class="masa-input" placeholder="Masa Numarası Girin" min="1" required>
+                    <button type="submit" class="order-btn">Siparişi Gönder</button>
+                </form>
+            </div>
+            <p class="order-status" id="order-status"></p>
+        </div>
+    </section>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("pizzaSepet")) || {};
+        const cartItemsEl = document.getElementById("cart-items");
+        const cartCountEl = document.getElementById("cart-count");
+        const cartTotalEl = document.getElementById("cart-total-price");
+        const orderForm = document.getElementById("order-form");
+        const masaNoInput = document.getElementById("masa-no");
+        const orderStatusEl = document.getElementById("order-status");
+
+        function saveAndRender() {
+            localStorage.setItem("pizzaSepet", JSON.stringify(cart));
+            cartItemsEl.innerHTML = "";
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            Object.entries(cart).forEach(([key, item]) => {
+                totalQty += item.qty;
+                totalPrice += item.price * item.qty;
+
+                const row = document.createElement("div");
+                row.className = "cart-item";
+                row.innerHTML = `
+                    <img class="cart-item-img" src="${item.img}" alt="">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title"></div>
+                        <div class="cart-item-price">₺${item.price} × ${item.qty} = ₺${item.price * item.qty}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn dec-btn">-</button>
+                        <span class="qty-value">${item.qty}</span>
+                        <button type="button" class="qty-btn inc-btn">+</button>
+                    </div>
+                    <button type="button" class="remove-btn">Sepetten Çıkar</button>
+                `;
+
+                row.querySelector(".cart-item-img").alt = item.name;
+                row.querySelector(".cart-item-title").textContent = item.name;
+                row.querySelector(".dec-btn").dataset.key = key;
+                row.querySelector(".inc-btn").dataset.key = key;
+                row.querySelector(".remove-btn").dataset.key = key;
+
+                cartItemsEl.appendChild(row);
+            });
+
+            if (totalQty === 0) {
+                cartItemsEl.innerHTML = '<p class="cart-empty">Sepetiniz şu an boş.</p>';
+            }
+
+            cartCountEl.textContent = totalQty;
+            cartTotalEl.textContent = "₺" + totalPrice;
+        }
+
+        cartItemsEl.addEventListener("click", (e) => {
+            const incBtn = e.target.closest(".inc-btn");
+            if (incBtn) {
+                const key = incBtn.dataset.key;
+                if (cart[key]) cart[key].qty += 1;
+                saveAndRender();
+                return;
+            }
+            const decBtn = e.target.closest(".dec-btn");
+            if (decBtn) {
+                const key = decBtn.dataset.key;
+                if (cart[key]) {
+                    cart[key].qty -= 1;
+                    if (cart[key].qty <= 0) delete cart[key];
+                }
+                saveAndRender();
+                return;
+            }
+            const remBtn = e.target.closest(".remove-btn");
+            if (remBtn) {
+                delete cart[remBtn.dataset.key];
+                saveAndRender();
+            }
+        });
+
+        orderForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const urunListesi = Object.values(cart);
+            if (urunListesi.length === 0) {
+                orderStatusEl.style.color = "#dc2626";
+                orderStatusEl.textContent = "Sepetiniz boş, önce ürün ekleyin.";
+                return;
+            }
+
+            const masaNo = masaNoInput.value.trim();
+            if (!masaNo) {
+                orderStatusEl.style.color = "#dc2626";
+                orderStatusEl.textContent = "Lütfen masa numarasını yazın.";
+                return;
+            }
+
+            const siparisler = JSON.parse(localStorage.getItem("pizzaSiparisler")) || [];
+            siparisler.unshift({
+                masaNo: masaNo,
+                urunler: urunListesi,
+                toplam: cartTotalEl.textContent,
+                tarih: new Date().toLocaleString("tr-TR")
+            });
+            localStorage.setItem("pizzaSiparisler", JSON.stringify(siparisler));
+
+            cart = {};
+            saveAndRender();
+            orderForm.reset();
+            orderStatusEl.style.color = "#16a34a";
+            orderStatusEl.textContent = `Siparişiniz Masa ${masaNo} için alındı!`;
+        });
+
+        saveAndRender();
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <title>Pizza House</title>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link rel="stylesheet" href="styles/style.css">
+</head> 
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="logo">
+        </a>
+        <nav class="navbar">
+<a href="index.html">Anasayfa</a>
+<a href="#about">Hakkımızda</a>
+<a href="menu.html">Menü</a>
+<a href="#portfolio">Şubelerimiz</a>
+<a href="#contact">İletişim</a>
+</nav>
+<div class="buttons">
+    <button>
+        <a href="sepet.html">
+        <i class="fas fa-shopping-cart"></i></a>
+    </button>
+    
+
+</div>
+    </header>
+    <section class="home">
+        <div class="content anime-left">
+            <h3>Pizza House</h3>
+            <p></p>
+            <a href="menu.html" class="btn">Sipariş Ver</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about">
+            <div class="container">
+                <div class="about-tittle">
+                    <h2>Kuruluş Hikayemiz</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-image anime-left">
+                        <img src="images/stefan-c-asafti-9p6pFEwq-wI-unsplash (2).jpg" alt="">
+                    </div>
+                    <div class="about-text anime-right">
+                        <h4> Since 1989</h4>
+                    <p>Küçük ve samimi bir mahalle dükkanında taş fırınımızı ilk kez yaktığımızda tek bir hedefimiz vardı: gerçek İtalyan hamurunu en taze ve doğal malzemelerle buluşturmak. Yıllar içinde özenle geliştirdiğimiz özel soslarımız ve ustalıkla hazırladığımız pizzalarımızla kısa sürede şehrin buluşma noktası haline geldik. Bugün Pizza House olarak, ilk günkü heyecanımız ve değişmeyen lezzet standartlarımızla Türkiye'nin dört bir yanındaki şubelerimizde misafirlerimizi ağırlamaya devam ediyoruz.</p>                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu">
+        <h1 class="heading"> DİĞER <span>ŞUBELERİMİZ</span></h1>
+    </section>
+    <section id="portfolio">
+        <div class="portfolio">
+            <div class="portfolio-item ani1">
+                <img src="images/Eskisehir.png" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Eskişehir</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani2">
+                <img src="images/İzmir.jpeg" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>İzmir</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani3">
+                <img src="images/İstanbul.jpg" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>İstanbul</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani4">
+                <img src="images/Bursa.webp" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Bursa</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani5">
+                <img src="images/Ankara.jpg" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Ankara</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani6">
+                <img src="images/Muğla.jpg" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Muğla</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani7">
+                <img src="images/Rize.webp" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Rize</p>
+                </div>
+            </div>
+            <div class="portfolio-item ani8">
+                <img src="images/Nevşehir.webp" alt="">
+                <div class="overlay">
+                    <i class="fa-duotone fa-solid fa-utensils"></i><br>
+                    <br><p>Nevşehir</p>
+                </div>
+            </div>
+          
+        </div>
+    </section>
+    <script>
+         window.sr=ScrollReveal();
+
+        sr.reveal('.anime-left',{
+            origin:'left',
+            duration:1000,
+            distance:'25rem',
+            delay:300
+        });
+        sr.reveal('.anime-right',{
+            origin:'right',
+            duration:1000,
+            distance:'25rem',
+            delay:600
+        })
+    </script>
+    <script>
+        ScrollReveal().reveal('.ani1',{delay:250});
+        ScrollReveal().reveal('.ani2',{delay:500});
+        ScrollReveal().reveal('.ani3',{delay:750});
+        ScrollReveal().reveal('.ani4',{delay:1000});
+        ScrollReveal().reveal('.ani5',{delay:1250});
+        ScrollReveal().reveal('.ani6',{delay:1500});
+        ScrollReveal().reveal('.ani7',{delay:1750});
+        ScrollReveal().reveal('.ani8',{delay:2000});
+    </script>
+
+    <section class="contact" id="contact">
+        <h1 class="heading">BİZE <span>ULAŞIN</span></h1>
+    <div class="row">
+        <iframe  class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3007.304561161284!2d29.04301577628792!3d41.084191771339974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab601c42997ad%3A0xf7290d54a49ae7d9!2zQmViZWssIFNlcmFtaWsgU29rYcSfaSAxLCAzNDM0MiBCZcWfaWt0YcWfL8Swc3RhbmJ1bA!5e0!3m2!1str!2str!4v1731060706132!5m2!1str!2str"    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <form>
+            <h3>ÖNERİ VEYA ŞİKAYETİNİZ İÇİN</h3>
+            <div class="inputBox">
+                <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Ad">
+                
+            </div>
+
+            <div class="inputBox">
+                <i class="fas fa-envelope"></i>
+                    <input type="text" placeholder="Öneri veya Şikayet">
+                
+            </div>
+
+            <div class="inputBox">
+                <i class="fas fa-phone"></i>
+                    <input type="text" placeholder="Numara">
+                
+            </div>
+            <input type="submit" class="btn" value="Gönder">
+        </form>
+    </div>
+    </section>
+
+<script>
+const contactForm = document.querySelector(".contact form");
+if (contactForm) {
+    const statusEl = document.createElement("p");
+    statusEl.className = "form-status";
+    contactForm.appendChild(statusEl);
+
+    contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inputs = contactForm.querySelectorAll(".inputBox input");
+        const ad = inputs[0].value.trim();
+        const mesaj = inputs[1].value.trim();
+        const telefon = inputs[2].value.trim();
+
+        if (!ad || !mesaj || !telefon) {
+            statusEl.style.color = "#f87171";
+            statusEl.textContent = "Lütfen tüm alanları doldurun.";
+            return;
+        }
+
+        const mesajlar = JSON.parse(localStorage.getItem("pizzaMesajlar")) || [];
+        mesajlar.unshift({
+            ad,
+            mesaj,
+            telefon,
+            tarih: new Date().toLocaleString("tr-TR")
+        });
+        localStorage.setItem("pizzaMesajlar", JSON.stringify(mesajlar));
+
+        contactForm.reset();
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "Öneri/Şikayetiniz alındı.";
+    });
+}
+</script>
+
+
+</body>
+</html>
+
